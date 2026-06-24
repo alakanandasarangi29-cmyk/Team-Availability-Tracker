@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Team Availability Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>Team Availability Tracker</h1>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for user in users %}
+    <tr>
+        <td>{{ user[1] }}</td>
+
+        <td>
+            {% if user[2] == 1 %}
+                <span class="available">AVAILABLE</span>
+            {% else %}
+                <span class="busy">BUSY</span>
+            {% endif %}
+        </td>
+
+        <td>
+            <a href="/toggle/{{ user[0] }}">
+                <button>Toggle</button>
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>
